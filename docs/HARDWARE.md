@@ -6,13 +6,30 @@ Stand: Phase 0. **Hardware noch nicht identifiziert → noch KEINE Anschlussanwe
 
 | Komponente | Modell / Daten | Status |
 |---|---|---|
-| Raspberry Pi | ? (Modell, RAM) | offen |
+| Raspberry Pi | Raspberry Pi 4 Model B (RAM offen) | bestätigt |
 | SD-Karte / Betriebssystem | ? | offen |
-| LED-Matrix | ? (Pixel z. B. 64×64, Pixelabstand z. B. P3, Anschluss HUB75?, Scan-Rate z. B. 1/32) | offen |
-| Matrix-Adapter | ? (z. B. Adafruit RGB Matrix Bonnet/HAT, Electrodragon, selbst verdrahtet) | offen |
+| LED-Matrix | Eckstein CP02019 „32*32 Dot Matrix Module LED Display Drive Module MAX7219“ (EAN 4060137005817). Mehrere 8×8-Blöcke sichtbar; Anzahl Module, LED-Farbe, Pinleiste noch offen | teilweise |
+| Matrix-Adapter | keiner | bestätigt |
 | Netzteil Matrix | ? (Spannung, Ampere) | offen |
 | Netzteil Pi | ? | offen |
 | Kabel | Flachbandkabel (IDC 16-pol), Stromkabel der Matrix | offen |
+
+## ⚠️ Befund Phase 0: MAX7219 ist keine RGB-Matrix
+
+Laut Etikett handelt es sich um **MAX7219-Module** (Treiber-IC für 8×8-LED-Matrizen, Ansteuerung per SPI).
+Folgen:
+- **Nur eine Farbe** (meist Rot), keine Farbdarstellung möglich.
+- **Pixel nur an/aus** – Helligkeit nur global (16 Stufen) für das ganze Modul, keine Graustufen pro Pixel.
+- Vermutlich bezeichnet „32*32“ die Platinengröße (32×32 mm je 8×8-Modul), nicht 32×32 Pixel.
+  Erst 16 kaskadierte Module ergäben 32×32 Pixel.
+- Albumcover sind damit nur als einfarbige, gerasterte Silhouette darstellbar (Vorschau: `docs/img/matrix_comparison.png`).
+
+Die Projektanforderungen (farbige Cover, korrekte Farbdarstellung) erfüllt nur eine **HUB75-RGB-Matrix**
+(z. B. 64×64) mit passendem Adapter (z. B. Adafruit RGB Matrix Bonnet für Pi 4) und eigenem 5-V-Netzteil.
+**Entscheidung der Nutzerin ausstehend** (Kauf nur nach Zustimmung).
+
+Software-Seite: Für MAX7219 wäre `luma.led_matrix` (SPI) die passende Bibliothek, für HUB75 auf dem Pi 4
+`hzeller/rpi-rgb-led-matrix`. Die Anwendung bleibt dank austauschbarem Display-Backend für beide offen.
 
 ## Prüfliste vor dem ersten Anschluss
 - [ ] Versorgungsspannung der Matrix (HUB75-Panels: fast immer **5 V**) – Aufkleber auf der Rückseite

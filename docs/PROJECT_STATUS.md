@@ -7,6 +7,16 @@ Stand: 2026-12-04 – Phase 0 abgeschlossen (bis auf Antworten), Phase 1 begonne
 - Projektstruktur und Doku angelegt
 - `tools/heos_probe.py` implementiert; **nur simuliert** getestet (Fake-HEOS-Server)
 
+## Antworten der Nutzerin (2026-12-04)
+- Raspberry Pi 4 Model B; Arbeitsrechner Linux mit Python
+- Matrix: Eckstein CP02019, MAX7219 (einfarbig!), kein Adapter
+- HEOS: mehrere Lautsprecher, Gruppen bleiben dauerhaft gleich
+- Radio: BBC Radio 6 Music, radioeins (rbb)
+
+## ⚠️ Blockierende Entscheidung
+MAX7219 kann keine farbigen Cover darstellen (siehe docs/HARDWARE.md). Option A: HUB75-RGB-Matrix kaufen,
+Option B: einfarbige Darstellung akzeptieren. Software (Phase 2) ist davon unabhängig.
+
 ## Offen / Nächste Schritte
 1. Antworten der Nutzerin zu Hardware, HEOS-Geräten, Radiosendern, Arbeitsrechner
 2. `heos_probe.py` im Heimnetz ausführen, Testszenarien durchspielen, Logs auswerten

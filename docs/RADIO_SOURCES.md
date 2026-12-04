@@ -24,4 +24,8 @@ Interpret UND Titel, unter Schwelle → Senderlogo statt falschem Cover.
 ## Sender
 | Sender | HEOS-Quelle | HEOS-Metadaten? | ICY? | API? | Status |
 |---|---|---|---|---|---|
-| (offen) | | | | | |
+| BBC Radio 6 Music | offen (TuneIn?) | Phase 1 prüft | BBC-Streams meist HLS/DASH, ICY fraglich | BBC hat eine inoffizielle, öffentliche „RMS“-Now-Playing-Schnittstelle – zu prüfen | recherchiert, ungeprüft |
+| radioeins (rbb) | offen (TuneIn?) | Phase 1 prüft | MP3-Stream, ICY wahrscheinlich | rbb-Playlist auf radioeins.de – zu prüfen | recherchiert, ungeprüft |
+
+Hinweis: Aus der Cloud-Entwicklungsumgebung sind die Sender-Server gesperrt; Prüfung erfolgt in Phase 4
+per Testskript im Heimnetz.
