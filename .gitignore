@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Lokale Konfiguration & Geheimnisse (nie committen)
+config.yaml
+*.secret
+.env
+
+# Laufzeitdaten
+logs/
+cache/
+*.jsonl
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/

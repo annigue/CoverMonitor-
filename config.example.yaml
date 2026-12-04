@@ -1,0 +1,43 @@
+# CoverMonitor – Beispielkonfiguration
+# Kopieren nach config.yaml und anpassen. config.yaml wird nicht committet.
+# Hinweis: Noch ein Entwurf (Phase 0). Werte werden in Phase 2 verbindlich.
+
+heos:
+  host: null              # IP eines HEOS-Geräts; null = automatische Suche (SSDP)
+  player: null            # Name (oder pid) des zu überwachenden Players; null = erster gefundener
+  poll_interval_s: 15     # Fallback-Abfrage, falls Events ausbleiben
+  heartbeat_s: 30
+
+display:
+  backend: simulator      # simulator | rgbmatrix (Pi 0-4) | piomatter (Pi 5)
+  width: 64
+  height: 64
+  brightness: 60          # 0-100
+  # Hardware-spezifische Parameter folgen nach Identifikation der Matrix (Phase 3)
+
+image:
+  resample: lanczos       # lanczos | box | area – Vergleich in Phase 2
+  saturation: 1.1
+  gamma: 1.0
+
+idle:
+  mode: clock             # clock | off | last_cover
+  delay_s: 120            # Wartezeit bis Ruhemodus nach Pause/Stopp
+
+night_mode:
+  enabled: false
+  start: "22:30"
+  end: "07:00"
+  brightness: 10
+
+cache:
+  dir: cache
+  max_mb: 100
+
+web:
+  enabled: true
+  bind: 0.0.0.0           # nur im Heimnetz; KEINE Portfreigabe im Router
+  port: 8080
+
+radio:
+  stations: []            # wird in Phase 4 nach Rückmeldung zu den Sendern befüllt
