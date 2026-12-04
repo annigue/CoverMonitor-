@@ -1,5 +1,9 @@
 # Projektstatus
 
+> **PAUSIERT am 2026-12-04 auf Wunsch der Nutzerin.** Letzter Stand: Phase 0 abgeschlossen,
+> HEOS-Testprogramm fertig (nur simuliert getestet), Hardware-Entscheidung (RGB-Matrix kaufen vs. MAX7219) offen.
+> Zum Fortsetzen: offene Fragen unten beantworten und `tools/heos_probe.py` im Heimnetz ausführen.
+
 Stand: 2026-12-04 – Phase 0 abgeschlossen (bis auf Antworten), Phase 1 begonnen.
 
 ## Erledigt
